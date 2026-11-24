@@ -2,7 +2,7 @@ Sheikh Daniyal Ansari — Official Website
 Custom Website Development, Engineering Utilities & Free Esoteric Calculators
 Author & Developer: Sheikh Daniyal Ansari
 Live Site URL: https://feelsoof123.github.io/daniyal/
-GitHub Repository: https://github.com/feelsoof123/daniyal
+GitHub Repository: https://github.com/feelsoof123/daniyal/
 ---
 
 ## 📌 Project Overview
