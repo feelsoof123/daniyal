@@ -5,109 +5,857 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090d18">
   <meta name="robots" content="noindex, follow">
-  <title>Page Not Found | Sheikh Daniyal Ansari</title>
-  <link rel="icon" href="./favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <title>404 — Lost in Space | Sheikh Daniyal Ansari</title>
+  <script>
+    (function () {
+      var isGitHubPages = location.hostname.endsWith("github.io");
+      var baseHref = isGitHubPages && location.pathname.indexOf("/daniyal/") === 0
+        ? "/daniyal/"
+        : (location.protocol === "file:" ? "./" : "/");
+      document.write('<base href="' + baseHref + '">');
+    })();
+  </script>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
- <style>
-    *{box-sizing:border-box}
-    
-    body{
+  <style>
+    :root {
+      --bg: #090d18;
+      --bg-card: rgba(15, 22, 38, 0.78);
+      --line: rgba(217, 181, 109, 0.24);
+      --line-soft: rgba(255, 255, 255, 0.11);
+      --gold: #d9b56d;
+      --gold2: #f1d79d;
+      --text: #f4f1e9;
+      --muted: #a8afbd;
+      --chip-bg: rgba(255, 255, 255, 0.045);
+      --shadow: 0 28px 90px rgba(0, 0, 0, 0.48);
+    }
+
+    body.light-theme {
+      --bg: #f5f6fa;
+      --bg-card: rgba(255, 255, 255, 0.88);
+      --line: rgba(167, 123, 48, 0.34);
+      --line-soft: rgba(0, 0, 0, 0.11);
+      --gold: #a77b30;
+      --gold2: #8a5e18;
+      --text: #1c2435;
+      --muted: #5d677a;
+      --chip-bg: rgba(0, 0, 0, 0.04);
+      --shadow: 0 24px 60px rgba(24, 34, 56, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
       margin: 0;
+      min-height: 100%;
+    }
+
+    body {
       min-height: 100vh;
       display: grid;
       place-items: center;
-      padding: 24px;
-      background: radial-gradient(ellipse at 80% 0%,rgba(217,181,109,.13),transparent 36%),#090d18;
-      color: #f4f1e9;
-      font-family: Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+      padding: 24px 18px;
+      background:
+        radial-gradient(ellipse at 82% 8%, rgba(217, 181, 109, 0.16), transparent 40%),
+        radial-gradient(ellipse at 12% 92%, rgba(92, 130, 214, 0.11), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
       text-align: center;
-      
-      /* Yeh line text select (highlight) hona band kar degi */
-      user-select: none;
-      -webkit-user-select: none;
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
     }
-    
-    main{
-      width: min(100%, 620px);
-      padding: 48px 28px;
-      border: 1px solid rgba(217,181,109,.25);
-      border-radius: 24px;
-      background: rgba(255,255,255,.035);
-      box-shadow: 0 24px 70px rgba(0,0,0,.32);
-      
-      /* Yeh dono lines "404" aur baaki saari cheezon ko bilkul center mein lock kar dengi */
+
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .theme-btn {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 10;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--line-soft);
+      background: var(--bg-card);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 720px);
+      padding: 42px 30px 32px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       align-items: center;
     }
-    
-    .mark{
-      width: 58px;
-      height: 58px;
-      margin: 0 0 28px;
+
+    .mark-wrap {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      margin-bottom: 14px;
       display: grid;
       place-items: center;
-      border: 1px solid rgba(217,181,109,.65);
-      border-radius: 16px;
-      color: #f1d79d;
-      font: 800 20px Georgia,serif;
-      background: linear-gradient(145deg,rgba(217,181,109,.16),rgba(255,255,255,.02));
     }
-    
-    .code{
+
+    .orbit-ring {
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      border: 1px dashed rgba(217, 181, 109, 0.45);
+      animation: spin 18s linear infinite;
+    }
+
+    .orbit-ring::after {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      margin-left: -4px;
+      border-radius: 50%;
+      background: var(--gold2);
+      box-shadow: 0 0 12px var(--gold2);
+    }
+
+    .mark {
+      width: 60px;
+      height: 60px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(217, 181, 109, 0.7);
+      border-radius: 18px;
+      color: var(--gold2);
+      font: 800 21px Georgia, serif;
+      background: linear-gradient(145deg, rgba(217, 181, 109, 0.2), rgba(255, 255, 255, 0.02));
+      animation: float 3.8s ease-in-out infinite;
+    }
+
+    .code-wrap {
+      position: relative;
+      user-select: none;
+    }
+
+    .code {
       margin: 0;
-      color: #f1d79d;
-      font-size: clamp(4rem,14vw,7rem);
-      line-height: 1;
-      font-weight: 850;
-      letter-spacing: 0; /* Is se number khiskega nahi, bilkul seedh mein rahega */
+      font-size: clamp(4.6rem, 16vw, 7.6rem);
+      line-height: 0.98;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      background: linear-gradient(120deg, var(--gold) 0%, #fff4d2 45%, var(--gold) 80%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 4.2s linear infinite;
+      cursor: pointer;
     }
-    
-    h1{
-      margin: 18px 0 12px;
-      font-size: clamp(1.5rem,5vw,2.2rem);
+
+    .code:hover {
+      animation-duration: 1.4s;
+      filter: drop-shadow(0 0 18px rgba(217, 181, 109, 0.35));
     }
-    
-    p{
-      color: #a8afbd;
-      line-height: 1.7;
-      margin: 0 0 28px;
-      max-width: 440px;
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(217, 181, 109, 0.09);
+      color: var(--gold2);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
     }
-    
-    a{
+
+    h1 {
+      margin: 18px 0 10px;
+      font-size: clamp(1.5rem, 4.6vw, 2.15rem);
+      letter-spacing: -0.025em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      line-height: 1.65;
+      margin: 0 0 8px;
+      max-width: 500px;
+      font-size: 0.98rem;
+    }
+
+    .excuse-btn {
+      background: none;
+      border: 0;
+      color: var(--gold2);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 10px;
+      margin-bottom: 18px;
+      border-radius: 999px;
+      transition: background 0.2s;
+    }
+
+    .excuse-btn:hover {
+      background: rgba(217, 181, 109, 0.12);
+    }
+
+    .path-pill {
+      display: inline-block;
+      max-width: 100%;
+      padding: 6px 13px;
+      margin-bottom: 18px;
+      border-radius: 10px;
+      border: 1px solid var(--line-soft);
+      background: var(--chip-bg);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      overflow-wrap: anywhere;
+    }
+
+    /* Smart Redirect Card for legacy calculator*.html URLs */
+    .redirect-box {
+      display: none;
+      width: 100%;
+      margin: 0 0 20px;
+      padding: 15px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(217, 181, 109, 0.55);
+      background: rgba(217, 181, 109, 0.12);
+      text-align: left;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .redirect-box.show { display: flex; }
+    .redirect-box strong { color: var(--gold2); display: block; font-size: 0.92rem; }
+    .redirect-box span { color: var(--muted); font-size: 0.82rem; }
+
+    /* Search */
+    .search-wrap {
+      width: min(100%, 460px);
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line-soft);
+      background: var(--chip-bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.93rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(217, 181, 109, 0.16);
+    }
+
+    /* Quick Actions */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 11px;
+      margin-bottom: 22px;
+    }
+
+    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 48px;
-      padding: 0 22px;
+      gap: 7px;
+      min-height: 45px;
+      padding: 0 20px;
       border-radius: 999px;
-      background: linear-gradient(135deg,#f1d79d,#d9b56d);
-      color: #17130b;
+      border: 1px solid var(--line-soft);
+      background: var(--chip-bg);
+      color: var(--text);
       text-decoration: none;
+      font: inherit;
+      font-size: 0.9rem;
       font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
     }
-    
-    a:hover{
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold2), var(--gold));
+      color: #17130b;
+      border: 0;
+      box-shadow: 0 10px 28px rgba(217, 181, 109, 0.25);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 14px 36px rgba(217, 181, 109, 0.38);
+    }
+
+    /* Tool Chips */
+    .chips-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line-soft);
+      background: var(--chip-bg);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: transform 0.18s, border-color 0.18s, background 0.18s;
+    }
+
+    .chip:hover {
+      border-color: var(--gold);
+      background: rgba(217, 181, 109, 0.12);
       transform: translateY(-2px);
     }
-    
-    small{
-      display: block;
-      margin-top: 28px;
-      color: #a8afbd;
+
+    .no-chip {
+      display: none;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 6px;
+    }
+
+    /* Mini-Game Arena */
+    .game-panel {
+      display: none;
+      width: 100%;
+      margin-top: 22px;
+      padding: 16px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.22);
+    }
+
+    body.light-theme .game-panel {
+      background: rgba(20, 30, 50, 0.05);
+    }
+
+    .game-panel.open { display: block; }
+
+    .game-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .game-hud span b { color: var(--gold2); }
+
+    .arena {
+      position: relative;
+      width: 100%;
+      height: 190px;
+      border-radius: 14px;
+      border: 1px dashed var(--line);
+      background: radial-gradient(circle at 50% 50%, rgba(217, 181, 109, 0.08), transparent 70%);
+      overflow: hidden;
+      cursor: crosshair;
+      user-select: none;
+    }
+
+    .orb {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid #fff3c7;
+      background: radial-gradient(circle at 35% 35%, #fff5d6, var(--gold));
+      color: #17130b;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.82rem;
+      box-shadow: 0 0 22px rgba(217, 181, 109, 0.65);
+      cursor: pointer;
+      transform: translate(-50%, -50%) scale(1);
+      transition: transform 0.1s ease;
+    }
+
+    .orb:active {
+      transform: translate(-50%, -50%) scale(0.84);
+    }
+
+    .spark {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold2);
+      pointer-events: none;
+      animation: pop 0.55s ease-out forwards;
+    }
+
+    .game-msg {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 14px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      margin-top: 26px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.6;
+    }
+
+    footer a {
+      color: var(--gold2);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes shimmer {
+      to { background-position: 220% center; }
+    }
+
+    @keyframes pop {
+      0% { opacity: 1; transform: translate(0, 0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.2); }
+    }
+
+    @media (max-width: 560px) {
+      main { padding: 34px 18px 26px; border-radius: 22px; }
+      .actions .btn { flex: 1 1 auto; }
+      .arena { height: 170px; }
+      .theme-btn { top: 12px; right: 12px; padding: 7px 12px; font-size: 0.78rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orbit-ring, .mark, .code { animation: none; }
     }
   </style>
 </head>
 <body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle light or dark theme">☀ Light</button>
+
   <main>
-    <div class="mark" aria-hidden="true">SD</div>
-    <p class="code">404</p>
-    <h1>Page not found</h1>
-    <p>The page you are looking for may have moved, been renamed, or is no longer available.</p>
-    <a href="./">Back to homepage ↗</a>
-    <small>Sheikh Daniyal Ansari · Custom Web Experiences</small>
+    <div class="mark-wrap" aria-hidden="true">
+      <div class="orbit-ring"></div>
+      <div class="mark">SD</div>
+    </div>
+
+    <div class="code-wrap">
+      <p class="code" id="errorCode" title="Click me for a surprise!">404</p>
+    </div>
+
+    <span class="badge">Signal Lost · Page Not Found</span>
+
+    <h1>Oops! This page wandered off.</h1>
+    <p class="subtitle" id="excuseText">Lagta hai yeh page chai peene chala gaya hai — par baaki saari website aur calculators yahin maujood hain!</p>
+    <button class="excuse-btn" id="newExcuseBtn" type="button">↻ Another excuse</button>
+
+    <div class="path-pill" id="missingPath" hidden></div>
+
+    <!-- Auto-shown when a visitor hits an old /calculator*.html bookmark -->
+    <div class="redirect-box" id="redirectBox" role="status" aria-live="polite">
+      <div>
+        <strong>Good news — this tool moved to a cleaner address!</strong>
+        <span id="redirectNote">Redirecting you to the new page...</span>
+      </div>
+      <a class="btn btn-primary" id="redirectLink" href="freetools.html">Go Now ↗</a>
+    </div>
+
+    <div class="search-wrap">
+      <input
+        type="search"
+        id="toolFinder"
+        class="search-input"
+        placeholder="🔍 Find a page or calculator (e.g. Abjad, UnitX, MS Sheet...)"
+        aria-label="Search site tools"
+        autocomplete="off"
+      >
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="./">← Back to Homepage</a>
+      <a class="btn" href="freetools.html">🧰 Free Tools</a>
+      <button class="btn" id="gameToggleBtn" type="button">🎮 Play Mini Game</button>
+    </div>
+
+    <div class="chips-label">Quick Jump to Tools</div>
+    <div class="chips" id="chipsContainer">
+      <a class="chip" href="tools/abjad-calculator.html">🔢 Abjad</a>
+      <a class="chip" href="tools/takseer-e-jafar.html">📜 Takseer-e-Jafar</a>
+      <a class="chip" href="tools/unitx-calculator.html">🧮 UnitX Pro</a>
+      <a class="chip" href="tools/length-converter.html">📏 Lambai Converter</a>
+      <a class="chip" href="tools/construction-cost.html">🏠 Construction Cost</a>
+      <a class="chip" href="tools/three-hole-gap.html">🔵 3-Hole Equal Gap</a>
+      <a class="chip" href="tools/keyboard-tester.html">⌨️ GXDiag Keyboard</a>
+      <a class="chip" href="tools/ms-sheet-calculator.html">📊 MS Sheet</a>
+      <a class="chip" href="tools/circle-mm-calculator.html">⚙️ Circle Running MM</a>
+    </div>
+    <div class="no-chip" id="noChip">No matching tool found. Try "Abjad", "UnitX", or "Keyboard".</div>
+
+    <!-- Fun Collapsible Mini Game -->
+    <section class="game-panel" id="gamePanel" aria-label="Catch the Golden Orb Mini Game">
+      <div class="game-hud">
+        <span>Score: <b id="scoreVal">0</b></span>
+        <span>Best: <b id="bestVal">0</b></span>
+        <span>Time: <b id="timeVal">20</b>s</span>
+        <button class="btn btn-primary" id="startGameBtn" type="button" style="min-height:36px;padding:0 15px;font-size:0.8rem;">Start Game</button>
+      </div>
+      <div class="arena" id="arena">
+        <div class="game-msg" id="gameMsg">Click <b>Start Game</b> and catch as many golden <b>SD</b> orbs as you can in 20 seconds!</div>
+      </div>
+    </section>
+
+    <footer>
+      Need help finding something?
+      <a href="https://wa.me/923111855512" target="_blank" rel="noopener noreferrer">Chat on WhatsApp ↗</a><br>
+      © <span id="year"></span> Sheikh Daniyal Ansari · Custom Web Experiences
+    </footer>
   </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // 1. Sync year
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // 2. Theme toggle synced with main site
+      var themeBtn = document.getElementById("themeToggle");
+      function setTheme(theme) {
+        var light = theme === "light";
+        document.body.classList.toggle("light-theme", light);
+        themeBtn.textContent = light ? "☾ Dark" : "☀ Light";
+        try { localStorage.setItem("websiteTheme", theme); } catch (_) {}
+      }
+      var saved = "dark";
+      try { saved = localStorage.getItem("websiteTheme") || "dark"; } catch (_) {}
+      setTheme(saved);
+      themeBtn.addEventListener("click", function () {
+        setTheme(document.body.classList.contains("light-theme") ? "dark" : "light");
+      });
+
+      // 3. Show missing path & handle smart redirect for legacy calculator URLs
+      var legacyMap = {
+        "calculator.html": "tools/abjad-calculator.html",
+        "calculator_1.html": "tools/takseer-e-jafar.html",
+        "calculator_2.html": "tools/unitx-calculator.html",
+        "calculator_3.html": "tools/length-converter.html",
+        "calculator_4.html": "tools/construction-cost.html",
+        "calculator_5.html": "tools/three-hole-gap.html",
+        "calculator_6.html": "tools/keyboard-tester.html",
+        "calculator_7.html": "tools/ms-sheet-calculator.html",
+        "calculator_8.html": "tools/circle-mm-calculator.html"
+      };
+      var rawPath = location.pathname;
+      var fileName = rawPath.split("/").pop().toLowerCase();
+      var pathEl = document.getElementById("missingPath");
+      if (rawPath && rawPath !== "/" && rawPath !== "/404.html" && fileName !== "404.html") {
+        pathEl.textContent = "Requested URL: " + rawPath;
+        pathEl.hidden = false;
+      }
+
+      if (legacyMap[fileName]) {
+        var target = legacyMap[fileName];
+        var box = document.getElementById("redirectBox");
+        var note = document.getElementById("redirectNote");
+        var link = document.getElementById("redirectLink");
+        link.href = target;
+        box.classList.add("show");
+        var secs = 5;
+        note.textContent = "New address: /" + target + " — redirecting in " + secs + "s...";
+        var timer = setInterval(function () {
+          secs--;
+          if (secs <= 0) {
+            clearInterval(timer);
+            location.replace(target);
+          } else {
+            note.textContent = "New address: /" + target + " — redirecting in " + secs + "s...";
+          }
+        }, 1000);
+      }
+
+      // 4. Fun rotating bilingual excuses
+      var excuses = [
+        "Lagta hai yeh page chai peene chala gaya hai — par baaki saari website aur calculators yahin maujood hain!",
+        "404: Page ghaib ho gaya, shayad Abjad ke hisaab mein kahin kho gaya ho!",
+        "We checked under the keyboard, behind the CSS, and even inside console.log() — nothing here.",
+        "Yeh raasta band hai dost! Niche search karo ya direct Free Tools par chhalang lagao.",
+        "Good news: You discovered a rare hidden page. Bad news: It doesn't exist.",
+        "Either this link took early retirement, or someone typed one extra letter."
+      ];
+      var excuseIdx = 0;
+      var excuseEl = document.getElementById("excuseText");
+      function nextExcuse() {
+        excuseIdx = (excuseIdx + 1) % excuses.length;
+        excuseEl.textContent = excuses[excuseIdx];
+      }
+      document.getElementById("newExcuseBtn").addEventListener("click", nextExcuse);
+      document.getElementById("errorCode").addEventListener("click", function () {
+        nextExcuse();
+        this.style.transform = "scale(1.08) rotate(-2deg)";
+        var self = this;
+        setTimeout(function () { self.style.transform = ""; }, 180);
+      });
+
+      // 5. Quick Tool Finder filter
+      var finder = document.getElementById("toolFinder");
+      var chips = Array.from(document.querySelectorAll("#chipsContainer .chip"));
+      var noChip = document.getElementById("noChip");
+      finder.addEventListener("input", function () {
+        var q = finder.value.trim().toLowerCase();
+        var shown = 0;
+        chips.forEach(function (chip) {
+          var match = chip.textContent.toLowerCase().includes(q) || chip.getAttribute("href").toLowerCase().includes(q);
+          chip.style.display = match ? "" : "none";
+          if (match) shown++;
+        });
+        noChip.style.display = shown === 0 ? "block" : "none";
+      });
+
+      // 6. Collapsible Mini Game: Catch the Golden SD Orb
+      var gameToggle = document.getElementById("gameToggleBtn");
+      var gamePanel = document.getElementById("gamePanel");
+      var startBtn = document.getElementById("startGameBtn");
+      var arena = document.getElementById("arena");
+      var scoreEl = document.getElementById("scoreVal");
+      var bestEl = document.getElementById("bestVal");
+      var timeEl = document.getElementById("timeVal");
+      var bestScore = 0;
+      try { bestScore = Number(localStorage.getItem("sd404Best") || 0); } catch (_) {}
+      bestEl.textContent = bestScore;
+
+      var score = 0, timeLeft = 20, gameTimer = null, orbEl = null;
+
+      gameToggle.addEventListener("click", function () {
+        var isOpen = gamePanel.classList.toggle("open");
+        gameToggle.textContent = isOpen ? "✕ Hide Game" : "🎮 Play Mini Game";
+      });
+
+      function spawnSparks(x, y, count) {
+        for (var i = 0; i < count; i++) {
+          var sp = document.createElement("span");
+          sp.className = "spark";
+          var angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+          var dist = 24 + Math.random() * 34;
+          sp.style.left = x + "px";
+          sp.style.top = y + "px";
+          sp.style.setProperty("--tx", Math.cos(angle) * dist + "px");
+          sp.style.setProperty("--ty", Math.sin(angle) * dist + "px");
+          arena.appendChild(sp);
+          (function (node) {
+            setTimeout(function () { node.remove(); }, 560);
+          })(sp);
+        }
+      }
+
+      function moveOrb() {
+        if (!orbEl) return;
+        var pad = 32;
+        var maxX = Math.max(pad + 1, arena.clientWidth - pad);
+        var maxY = Math.max(pad + 1, arena.clientHeight - pad);
+        var x = pad + Math.random() * (maxX - pad);
+        var y = pad + Math.random() * (maxY - pad);
+        orbEl.style.left = x + "px";
+        orbEl.style.top = y + "px";
+      }
+
+      function endGame() {
+        clearInterval(gameTimer);
+        gameTimer = null;
+        if (orbEl) { orbEl.remove(); orbEl = null; }
+        var newRecord = false;
+        if (score > bestScore) {
+          bestScore = score;
+          bestEl.textContent = bestScore;
+          newRecord = true;
+          try { localStorage.setItem("sd404Best", String(bestScore)); } catch (_) {}
+        }
+        var msg = document.createElement("div");
+        msg.className = "game-msg";
+        msg.innerHTML = (newRecord && score > 0 ? "🏆 <b>New Best!</b> " : "⏱ <b>Time's up!</b> ") +
+          "You caught <b>" + score + "</b> golden orb" + (score === 1 ? "" : "s") + ". Play again!";
+        arena.innerHTML = "";
+        arena.appendChild(msg);
+        startBtn.textContent = "Play Again";
+        startBtn.disabled = false;
+      }
+
+      startBtn.addEventListener("click", function () {
+        if (gameTimer) clearInterval(gameTimer);
+        score = 0;
+        timeLeft = 20;
+        scoreEl.textContent = "0";
+        timeEl.textContent = "20";
+        startBtn.textContent = "Playing...";
+        startBtn.disabled = true;
+        arena.innerHTML = "";
+
+        orbEl = document.createElement("button");
+        orbEl.type = "button";
+        orbEl.className = "orb";
+        orbEl.textContent = "SD";
+        orbEl.setAttribute("aria-label", "Catch golden orb");
+        orbEl.addEventListener("click", function (e) {
+          e.stopPropagation();
+          score++;
+          scoreEl.textContent = String(score);
+          var rect = arena.getBoundingClientRect();
+          spawnSparks(e.clientX - rect.left, e.clientY - rect.top, 9);
+          moveOrb();
+        });
+        arena.appendChild(orbEl);
+        moveOrb();
+
+        gameTimer = setInterval(function () {
+          timeLeft--;
+          timeEl.textContent = String(timeLeft);
+          if (timeLeft <= 0) endGame();
+        }, 1000);
+      });
+
+      // 7. Ambient Golden Starfield Canvas (respects reduced motion)
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var canvas = document.getElementById("starfield");
+      var ctx = canvas.getContext && canvas.getContext("2d");
+      if (ctx && !reduceMotion) {
+        var stars = [];
+        var mouse = { x: -999, y: -999 };
+        function resize() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener("resize", resize);
+        window.addEventListener("mousemove", function (e) { mouse.x = e.clientX; mouse.y = e.clientY; });
+        var count = Math.min(55, Math.floor((window.innerWidth * window.innerHeight) / 22000));
+        for (var i = 0; i < count; i++) {
+          stars.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: 0.8 + Math.random() * 1.9,
+            vx: (Math.random() - 0.5) * 0.25,
+            vy: (Math.random() - 0.5) * 0.25,
+            a: 0.25 + Math.random() * 0.5
+          });
+        }
+        function draw() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          var light = document.body.classList.contains("light-theme");
+          var rgb = light ? "167,123,48" : "241,215,157";
+          for (var j = 0; j < stars.length; j++) {
+            var s = stars[j];
+            s.x += s.vx;
+            s.y += s.vy;
+            if (s.x < 0) s.x = canvas.width;
+            if (s.x > canvas.width) s.x = 0;
+            if (s.y < 0) s.y = canvas.height;
+            if (s.y > canvas.height) s.y = 0;
+
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(" + rgb + "," + s.a + ")";
+            ctx.fill();
+
+            var dx = mouse.x - s.x;
+            var dy = mouse.y - s.y;
+            var d = Math.hypot(dx, dy);
+            if (d < 130) {
+              ctx.beginPath();
+              ctx.moveTo(s.x, s.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.strokeStyle = "rgba(" + rgb + "," + ((1 - d / 130) * 0.22) + ")";
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+          requestAnimationFrame(draw);
+        }
+        draw();
+      }
+    })();
+  </script>
 </body>
 </html>

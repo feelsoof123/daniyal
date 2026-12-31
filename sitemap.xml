@@ -1,70 +1,80 @@
-
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
     <url>
         <loc>https://feelsoof123.github.io/daniyal/</loc>
-        <lastmod>2026-11-16</lastmod>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
         <priority>1.0</priority>
     </url>
 
     <url>
         <loc>https://feelsoof123.github.io/daniyal/freetools.html</loc>
-        <lastmod>2026-11-16</lastmod>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
 
     <url>
-        <loc>https://feelsoof123.github.io/daniyal/calculator.html</loc>
-        <lastmod>2026-11-16</lastmod>
+        <loc>https://feelsoof123.github.io/daniyal/tools/abjad-calculator.html</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <url>
-        <loc>https://feelsoof123.github.io/daniyal/calculator_1.html</loc>
-        <lastmod>2026-11-16</lastmod>
+        <loc>https://feelsoof123.github.io/daniyal/tools/takseer-e-jafar.html</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <url>
-        <loc>https://feelsoof123.github.io/daniyal/calculator_2.html</loc>
-        <lastmod>2026-11-16</lastmod>
+        <loc>https://feelsoof123.github.io/daniyal/tools/unitx-calculator.html</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <url>
-        <loc>https://feelsoof123.github.io/daniyal/calculator_3.html</loc>
-        <lastmod>2026-11-16</lastmod>
+        <loc>https://feelsoof123.github.io/daniyal/tools/length-converter.html</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <url>
-        <loc>https://feelsoof123.github.io/daniyal/calculator_4.html</loc>
-        <lastmod>2026-11-16</lastmod>
+        <loc>https://feelsoof123.github.io/daniyal/tools/construction-cost.html</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <url>
-        <loc>https://feelsoof123.github.io/daniyal/calculator_5.html</loc>
-        <lastmod>2026-11-16</lastmod>
+        <loc>https://feelsoof123.github.io/daniyal/tools/three-hole-gap.html</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <url>
-        <loc>https://feelsoof123.github.io/daniyal/calculator_6.html</loc>
-        <lastmod>2026-11-16</lastmod>
+        <loc>https://feelsoof123.github.io/daniyal/tools/keyboard-tester.html</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <url>
-        <loc>https://feelsoof123.github.io/daniyal/calculator_7.html</loc>
-        <lastmod>2026-11-16</lastmod>
+        <loc>https://feelsoof123.github.io/daniyal/tools/ms-sheet-calculator.html</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <url>
-        <loc>https://feelsoof123.github.io/daniyal/calculator_8.html</loc>
-        <lastmod>2026-11-16</lastmod>
+        <loc>https://feelsoof123.github.io/daniyal/tools/circle-mm-calculator.html</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 

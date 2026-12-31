@@ -10,7 +10,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('fonts/Inter-400.woff2') format('woff2'),
+  src: url('../fonts/Inter-400.woff2') format('woff2'),
        local('Inter'),
        sans-serif;
 }
@@ -20,7 +20,7 @@
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url('fonts/Inter-600.woff2') format('woff2'),
+  src: url('../fonts/Inter-600.woff2') format('woff2'),
        local('Inter SemiBold'),
        sans-serif;
 }
@@ -30,7 +30,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('fonts/Inter-700.woff2') format('woff2'),
+  src: url('../fonts/Inter-700.woff2') format('woff2'),
        local('Inter Bold'),
        sans-serif;
 }
@@ -40,7 +40,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('fonts/NotoNastaliqUrdu-400.woff2') format('woff2'),
+  src: url('../fonts/NotoNastaliqUrdu-400.woff2') format('woff2'),
        local('Noto Nastaliq Urdu'),
        serif;
 }
@@ -50,7 +50,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('fonts/NotoNastaliqUrdu-700.woff2') format('woff2'),
+  src: url('../fonts/NotoNastaliqUrdu-700.woff2') format('woff2'),
        local('Noto Nastaliq Urdu Bold'),
        serif;
 }
